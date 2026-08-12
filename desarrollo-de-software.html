@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desarrollo de software · Cerevelo</title>
+<meta name="description" content="Desarrollo de software a la medida desde Puerto Rico: aplicaciones web y móviles, integraciones, modernización de sistemas heredados y mantenimiento.">
+<meta name="theme-color" content="#12296E">
+<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="alternate" hreflang="en" href="en/desarrollo-de-software.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PR">
+<meta property="og:site_name" content="Cerevelo">
+<meta property="og:title" content="Desarrollo de software · Cerevelo">
+<meta property="og:description" content="Desarrollo de software a la medida desde Puerto Rico: aplicaciones web y móviles, integraciones, modernización de sistemas heredados y mantenimiento.">
+<meta property="og:image" content="assets/img/logo-vertical.png">
+<link rel="stylesheet" href="assets/css/site.css?v=780ce1dc">
+</head>
+<body>
+<a class="saltar" href="#main">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap">
+    <!-- EL LOGOTIPO ENTERO, CON EL LEMA RECOLOREADO.
+         Antes se le quitaba el lema al SVG y se componía aparte en HTML: se leía
+         bien, pero «CEREVELO» quedaba descentrado respecto al símbolo —la
+         palabra vive en la mitad superior del lockup justamente porque debajo
+         va el lema—. La alineación es del diseñador y no hay que rehacerla.
+         Se conserva el lockup completo y lo único que se altera es el color del
+         lema, que en el original es un turquesa demasiado claro para papel
+         blanco. Vectorial: se escala sin perder filo. -->
+    <a class="marca" href="index.html" aria-label="Cerevelo — inicio">
+      <img src="assets/img/logo-cabecera.svg" alt="Cerevelo. Tecnología con propósito." width="336" height="65">
+    </a>
+    <button class="nav-alterna" type="button" aria-expanded="false" aria-controls="menu">
+      <span></span> Menú
+    </button>
+    <nav class="menu" id="menu" data-abierto="no" aria-label="Principal">
+      <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li class="desplegable" data-abierto="no">
+        <a href="servicios.html">Servicios</a>
+        <button type="button" aria-expanded="false" aria-label="Ver servicios"></button>
+        <ul class="submenu">
+        <li><a href="desarrollo-de-software.html" aria-current="page">Desarrollo de software<small>Sistemas a la medida, del análisis a la operación</small></a></li>
+        <li><a href="inteligencia-artificial.html">Inteligencia artificial<small>Asistentes, lectura de documentos y automatización</small></a></li>
+        <li><a href="analisis-de-procesos.html">Análisis de procesos<small>Entender el trabajo antes de automatizarlo</small></a></li>
+        <li><a href="infraestructura.html">Infraestructura y nube<small>Servidores, redes, respaldo y continuidad</small></a></li>
+        <li><a href="ciberseguridad.html">Ciberseguridad<small>Protección, cumplimiento y respuesta</small></a></li>
+        <li><a href="mesa-de-ayuda.html">Mesa de ayuda<small>Soporte al usuario con tiempos acordados</small></a></li>
+        <li><a href="datos-e-informes.html">Datos e informes<small>Integración, migración y tableros</small></a></li>
+        </ul>
+      </li>
+      <li class="desplegable" data-abierto="no">
+        <a href="proyectos.html">Proyectos</a>
+        <button type="button" aria-expanded="false" aria-label="Ver proyectos"></button>
+        <ul class="submenu">
+        <li><a href="proyecto-sephas.html">SEPHAS<small>Plataforma de vivienda pública HUD</small></a></li>
+        <li><a href="proyecto-teikem.html">Teikem<small>Plataforma de logística multi-empresa</small></a></li>
+        <li><a href="proyecto-comparables.html">ComparablesPR<small>Tasación y comparables de propiedades</small></a></li>
+        </ul>
+      </li>
+      <li><a href="sectores.html">Sectores</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+        <li class="idioma"><a href="en/desarrollo-de-software.html" hreflang="en" title="View this page in English">English</a></li>
+        <li><a class="boton" href="contacto.html">Hablemos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="portada portada--interior portada--partida">
+  <span class="espiral" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="reparto">
+      <div>
+      <p class="migas"><a href="index.html">Inicio</a><span>/</span><a href="servicios.html">Servicios</a><span>/</span>Desarrollo de software</p>
+        <span class="antetitulo">Servicio</span>
+        <h1>Software hecho para el trabajo que usted hace</h1>
+        <p class="entradilla">Es nuestra especialidad. Construimos sistemas cuando lo que se vende en caja obliga a la organización a trabajar al revés de como funciona.</p>
+      </div>
+      <div class="retrato retrato--ancho">
+        <img src="assets/img/desarrollo-800.jpg" alt="" width="800" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap">
+    <div class="dos-columnas">
+      <div>
+        <p>Un programa comprado resuelve el problema promedio de un mercado promedio. A
+      veces con eso basta y se lo diremos. Pero cuando el proceso es el que
+      distingue a la organización —o cuando lo impone una regulación que el
+      producto de caja no sigue— adaptarlo sale más caro que construirlo.</p>
+      <p>Trabajamos con entregas cortas: cada pocas semanas hay algo que se puede
+      abrir y usar. Es la única manera honesta de descubrir a tiempo que un
+      requisito estaba mal entendido, en vez de descubrirlo al final.</p>
+        <h3 style="margin-top:1.4em">Cuándo tiene sentido llamarnos</h3>
+        <ul class="lista-marca">
+          <li>El proceso vive en hojas de cálculo que ya nadie controla.</li>
+          <li>Tiene tres sistemas y los datos se pasan de uno a otro copiando y pegando.</li>
+          <li>El programa que compró le obliga a llevar un registro paralelo por fuera.</li>
+          <li>Una regulación cambió y su sistema no da para cumplirla.</li>
+          <li>Nadie sabe mantener lo que dejó el proveedor anterior.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tarjeta">
+          <h3>Qué incluye</h3>
+          <ul class="lista-marca">
+            <li>Aplicaciones web y móviles (iOS y Android)</li>
+            <li>API e integraciones entre sistemas que hoy no se hablan</li>
+            <li>Modernización de sistemas heredados, sin perder el historial</li>
+            <li>Automatización de tareas manuales y reportes recurrentes</li>
+            <li>Pruebas, puesta en producción y documentación</li>
+            <li>Mantenimiento y evolución después de entregado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--alt">
+  <div class="wrap">
+    <div class="cabeza-seccion">
+      <span class="antetitulo">Cómo lo hacemos</span>
+      <h2>El orden importa</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <h3>Levantamiento</h3>
+        <p>Nos sentamos con quien hace el trabajo. Sale un documento con el proceso real, sus excepciones y lo que hoy se resuelve a mano.</p>
+      </div>
+      <div class="paso">
+        <h3>Diseño y prototipo</h3>
+        <p>Pantallas navegables antes de escribir el sistema. Cambiar un prototipo cuesta una tarde; cambiar un sistema cuesta semanas.</p>
+      </div>
+      <div class="paso">
+        <h3>Construcción por entregas</h3>
+        <p>Ciclos cortos con algo funcional al final de cada uno. Usted ve el avance, no un informe del avance.</p>
+      </div>
+      <div class="paso">
+        <h3>Puesta en producción</h3>
+        <p>Migración de datos, capacitación, y acompañamiento las primeras semanas, que es cuando de verdad aparecen los casos raros.</p>
+      </div>
+      <div class="paso">
+        <h3>Mantenimiento</h3>
+        <p>Correcciones, mejoras y cambios de regulación. El sistema sigue vivo porque el trabajo también.</p>
+      </div>
+    </div>
+    <div style="margin-top:38px">
+      <h3>Con qué trabajamos</h3>
+      <ul class="etiquetas">
+        <li><span class="etiqueta">.NET / C#</span></li>
+        <li><span class="etiqueta">SQL Server</span></li>
+        <li><span class="etiqueta">React</span></li>
+        <li><span class="etiqueta">React Native</span></li>
+        <li><span class="etiqueta">TypeScript</span></li>
+        <li><span class="etiqueta">Node.js</span></li>
+        <li><span class="etiqueta">Azure</span></li>
+        <li><span class="etiqueta">API REST</span></li>
+        <li><span class="etiqueta">Power BI</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap">
+    <div class="cabeza-seccion">
+      <h2>También le puede interesar</h2>
+    </div>
+    <div class="rejilla rejilla--3">
+      <a class="tarjeta tarjeta--enlace" href="analisis-de-procesos.html">
+        <h3>Análisis de procesos</h3>
+        <p>Antes de construir, entender qué se hace y por qué.</p>
+        <span class="mas">Ver</span>
+      </a>
+      <a class="tarjeta tarjeta--enlace" href="datos-e-informes.html">
+        <h3>Datos e informes</h3>
+        <p>Integrar, migrar y sacarle respuestas a lo que ya tiene.</p>
+        <span class="mas">Ver</span>
+      </a>
+      <a class="tarjeta tarjeta--enlace" href="proyectos.html">
+        <h3>Proyectos</h3>
+        <p>Dos plataformas nuestras en producción.</p>
+        <span class="mas">Ver</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <span class="espiral" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2>¿Hablamos de lo que necesita?</h2>
+    <p>Cuéntenos qué tiene entre manos. La primera conversación es para entender el problema, no para venderle nada.</p>
+    <div class="acciones">
+      <a class="boton" href="contacto.html">Escríbanos</a>
+      <a class="boton-linea" href="servicios.html">Ver servicios</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-rejilla">
+      <div class="pie-marca">
+        <!-- Versión con las letras en blanco: el logotipo original las trae en
+             azul marino y aquí el fondo es tinta oscura. -->
+        <img src="assets/img/logo-claro.svg" alt="Cerevelo. Tecnología con propósito." width="320" height="62">
+        <p>Consultoría en sistemas de información para el gobierno y la empresa
+      privada, desde Puerto Rico. Desarrollo de software a la medida y todo lo que
+      hace falta alrededor para que funcione.</p>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <ul>
+        <li><a href="desarrollo-de-software.html">Desarrollo de software</a></li>
+        <li><a href="inteligencia-artificial.html">Inteligencia artificial</a></li>
+        <li><a href="analisis-de-procesos.html">Análisis de procesos</a></li>
+        <li><a href="infraestructura.html">Infraestructura y nube</a></li>
+        <li><a href="ciberseguridad.html">Ciberseguridad</a></li>
+        <li><a href="mesa-de-ayuda.html">Mesa de ayuda</a></li>
+        <li><a href="datos-e-informes.html">Datos e informes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compañía</h4>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="sectores.html">Sectores</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:info@cerevelo.com">info@cerevelo.com</a></li>
+          <li>HS-21 Av. Gregorio Ledesma<br>Toa Baja, Puerto Rico</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Los nombres los rellena el bucle de escritura, cuando ya sabe qué fotos
+         usa el sitio de verdad. Ponerlos a mano sería una lista que se queda
+         vieja a la primera foto que se cambie. -->
+    <p class="creditos">Fotografías de Unsplash: Adrian Sulyok, Alesia Kazantceva, Alex Knight, Alienware, Arno Senoner, Aron Yigin, Carlos Muza, CHUTTERSNAP, Compagnons, Dmytro Demidko, Elevate, Erol Ahmed, Etienne Martin, Hansjörg Keller, Jakub Żerdzicki, Jason Dent, JJ Ying, Jordan Harrison, Kelly Sikkema, Luca Bravo, Marcin Jozwiak, Mario Verduzco, Marvin Meyer, Nastya Dulhiier, Olena Bohovyk, Pakata Goh, Sasun Bughdaryan, Shubham Dhage, Sincerely Media, Taylor Vick, ThisisEngineering, Trayan, Unseen Studio, Venti Views.</p>
+    <div class="pie-legal">
+      <span>© <span data-anio>2026</span> Cerevelo. Todos los derechos reservados.</span>
+      <span>Hecho en Puerto Rico.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/nav.js?v=cd8a989e" defer></script>
+</body>
+</html>

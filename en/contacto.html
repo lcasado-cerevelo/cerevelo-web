@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Cerevelo</title>
+<meta name="description" content="Talk to Cerevelo: information systems consulting, software development, infrastructure, security and support from Puerto Rico.">
+<meta name="theme-color" content="#12296E">
+<link rel="icon" type="image/png" href="../assets/img/icono.png">
+<link rel="alternate" hreflang="es" href="../contacto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Cerevelo">
+<meta property="og:title" content="Contact · Cerevelo">
+<meta property="og:description" content="Talk to Cerevelo: information systems consulting, software development, infrastructure, security and support from Puerto Rico.">
+<meta property="og:image" content="../assets/img/logo-vertical.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=780ce1dc">
+</head>
+<body>
+<a class="saltar" href="#main">Skip to content</a>
+<header class="cabecera">
+  <div class="wrap">
+    <!-- EL LOGOTIPO ENTERO, CON EL LEMA RECOLOREADO.
+         Antes se le quitaba el lema al SVG y se componía aparte en HTML: se leía
+         bien, pero «CEREVELO» quedaba descentrado respecto al símbolo —la
+         palabra vive en la mitad superior del lockup justamente porque debajo
+         va el lema—. La alineación es del diseñador y no hay que rehacerla.
+         Se conserva el lockup completo y lo único que se altera es el color del
+         lema, que en el original es un turquesa demasiado claro para papel
+         blanco. Vectorial: se escala sin perder filo. -->
+    <a class="marca" href="index.html" aria-label="Cerevelo — inicio">
+      <img src="../assets/img/logo-cabecera.svg" alt="Cerevelo. Tecnología con propósito." width="336" height="65">
+    </a>
+    <button class="nav-alterna" type="button" aria-expanded="false" aria-controls="menu">
+      <span></span> Menu
+    </button>
+    <nav class="menu" id="menu" data-abierto="no" aria-label="Main">
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="desplegable" data-abierto="no">
+        <a href="servicios.html">Services</a>
+        <button type="button" aria-expanded="false" aria-label="View services"></button>
+        <ul class="submenu">
+        <li><a href="desarrollo-de-software.html">Software development<small>Custom systems, from analysis to daily operation</small></a></li>
+        <li><a href="inteligencia-artificial.html">Artificial intelligence<small>Assistants, document reading and automation</small></a></li>
+        <li><a href="analisis-de-procesos.html">Process analysis<small>Understanding the work before automating it</small></a></li>
+        <li><a href="infraestructura.html">Infrastructure and cloud<small>Servers, networks, backup and continuity</small></a></li>
+        <li><a href="ciberseguridad.html">Cybersecurity<small>Protection, compliance and response</small></a></li>
+        <li><a href="mesa-de-ayuda.html">Help desk<small>User support with agreed response times</small></a></li>
+        <li><a href="datos-e-informes.html">Data and reporting<small>Integration, migration and dashboards</small></a></li>
+        </ul>
+      </li>
+      <li class="desplegable" data-abierto="no">
+        <a href="proyectos.html">Projects</a>
+        <button type="button" aria-expanded="false" aria-label="View projects"></button>
+        <ul class="submenu">
+        <li><a href="proyecto-sephas.html">SEPHAS<small>HUD public housing platform</small></a></li>
+        <li><a href="proyecto-teikem.html">Teikem<small>Multi-company logistics platform</small></a></li>
+        <li><a href="proyecto-comparables.html">ComparablesPR<small>Rental comparables for appraisal</small></a></li>
+        </ul>
+      </li>
+      <li><a href="sectores.html">Sectors</a></li>
+      <li><a href="nosotros.html">About us</a></li>
+        <li class="idioma"><a href="../contacto.html" hreflang="es" title="Ver esta página en español">Español</a></li>
+        <li><a class="boton" href="contacto.html">Let's talk</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="portada portada--interior portada--partida">
+  <span class="espiral" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="reparto">
+      <div>
+      <p class="migas"><a href="index.html">Home</a><span>/</span>Contact</p>
+        <span class="antetitulo">Contact</span>
+        <h1>Tell us what you have on your hands</h1>
+        <p class="entradilla">The first conversation is to understand the problem, not to sell you anything. If we can help, we will tell you with a scope and an estimate. If we cannot, we will tell you that too.</p>
+      </div>
+      <div class="retrato retrato--ancho">
+        <img src="../assets/img/contacto-800.jpg" alt="" width="800" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap">
+    <div class="dos-columnas">
+      <div>
+        <h2>Write to us</h2>
+        <p>The more specific you are, the more useful the answer: what you do today,
+        what hurts, and when you need it by.</p>
+
+        <!-- Mismo endpoint y mismos nombres de campo que la versión española. -->
+        <form class="formulario" id="formulario-contacto"
+              action="mailto:info@cerevelo.com" method="post" enctype="text/plain"
+              data-endpoint="../contacto.php">
+          <div class="trampa" aria-hidden="true">
+            <label for="apellido2">Leave this field empty</label>
+            <input id="apellido2" name="Apellido2" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="campo--doble">
+            <div class="campo">
+              <label for="nombre">Name</label>
+              <input id="nombre" name="Nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="organizacion">Organization</label>
+              <input id="organizacion" name="Organizacion" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="campo--doble">
+            <div class="campo">
+              <label for="correo">Email</label>
+              <input id="correo" name="Correo" type="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Phone</label>
+              <input id="telefono" name="Telefono" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="tema">What is it about?</label>
+            <select id="tema" name="Tema">
+              <option>Software development</option>
+              <option>Artificial intelligence</option>
+              <option>Process analysis</option>
+              <option>Infrastructure and cloud</option>
+              <option>Cybersecurity</option>
+              <option>Help desk</option>
+              <option>Data and reporting</option>
+              <option>Logistics and transport</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensaje">Tell us</label>
+            <textarea id="mensaje" name="Mensaje" required placeholder="What you need, what you use today and when you need it."></textarea>
+            <span class="ayuda">If you prefer, write to us directly at
+            <a href="mailto:info@cerevelo.com">info@cerevelo.com</a>.</span>
+          </div>
+          <div>
+            <button class="boton" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="tarjeta">
+          <h3>Contact details</h3>
+          <ul class="datos-contacto">
+            <li>
+              <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span>
+                <b>Email</b>
+                <span><a href="mailto:info@cerevelo.com">info@cerevelo.com</a></span>
+              </span>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span>
+                <b>Where we are</b>
+                <span>HS-21 Av. Gregorio Ledesma<br>Toa Baja, Puerto Rico</span>
+              </span>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></span>
+              <span>
+                <b>Hours</b>
+                <span>Monday to Friday, 8:00 a.m. – 5:00 p.m. (AST)</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tarjeta" style="margin-top:24px">
+          <h3>What happens next</h3>
+          <div class="pasos" style="gap:18px">
+            <div class="paso">
+              <h3 style="font-size:1.02rem">We answer</h3>
+              <p>Within one business day, with questions if we have them.</p>
+            </div>
+            <div class="paso">
+              <h3 style="font-size:1.02rem">We talk</h3>
+              <p>A short meeting to understand the problem properly.</p>
+            </div>
+            <div class="paso">
+              <h3 style="font-size:1.02rem">We propose</h3>
+              <p>Scope, alternatives and an estimate in writing. No commitment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-rejilla">
+      <div class="pie-marca">
+        <!-- Versión con las letras en blanco: el logotipo original las trae en
+             azul marino y aquí el fondo es tinta oscura. -->
+        <img src="../assets/img/logo-claro.svg" alt="Cerevelo. Tecnología con propósito." width="320" height="62">
+        <p>Information systems consulting for government and private business,
+      from Puerto Rico. Custom software development and everything around it that
+      makes it work.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+        <li><a href="desarrollo-de-software.html">Software development</a></li>
+        <li><a href="inteligencia-artificial.html">Artificial intelligence</a></li>
+        <li><a href="analisis-de-procesos.html">Process analysis</a></li>
+        <li><a href="infraestructura.html">Infrastructure and cloud</a></li>
+        <li><a href="ciberseguridad.html">Cybersecurity</a></li>
+        <li><a href="mesa-de-ayuda.html">Help desk</a></li>
+        <li><a href="datos-e-informes.html">Data and reporting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="nosotros.html">About us</a></li>
+          <li><a href="sectores.html">Sectors</a></li>
+          <li><a href="proyectos.html">Projects</a></li>
+          <li><a href="contacto.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@cerevelo.com">info@cerevelo.com</a></li>
+          <li>HS-21 Av. Gregorio Ledesma<br>Toa Baja, Puerto Rico</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Los nombres los rellena el bucle de escritura, cuando ya sabe qué fotos
+         usa el sitio de verdad. Ponerlos a mano sería una lista que se queda
+         vieja a la primera foto que se cambie. -->
+    <p class="creditos">Photography from Unsplash: Adrian Sulyok, Alesia Kazantceva, Alex Knight, Alienware, Arno Senoner, Aron Yigin, Carlos Muza, CHUTTERSNAP, Compagnons, Dmytro Demidko, Elevate, Erol Ahmed, Etienne Martin, Hansjörg Keller, Jakub Żerdzicki, Jason Dent, JJ Ying, Jordan Harrison, Kelly Sikkema, Luca Bravo, Marcin Jozwiak, Mario Verduzco, Marvin Meyer, Nastya Dulhiier, Olena Bohovyk, Pakata Goh, Sasun Bughdaryan, Shubham Dhage, Sincerely Media, Taylor Vick, ThisisEngineering, Trayan, Unseen Studio, Venti Views.</p>
+    <div class="pie-legal">
+      <span>© <span data-anio>2026</span> Cerevelo. All rights reserved.</span>
+      <span>Made in Puerto Rico.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/nav.js?v=cd8a989e" defer></script>
+<script src="../assets/js/contacto.js?v=7d64837d" defer></script>
+</body>
+</html>

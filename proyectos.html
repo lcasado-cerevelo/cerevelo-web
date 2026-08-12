@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos · Cerevelo</title>
+<meta name="description" content="Proyectos de Cerevelo: SEPHAS para agencias de vivienda pública bajo requisitos de HUD, Teikem para operación logística, y ComparablesPR, la base de comparables de renta de Puerto Rico para tasadores y planificadores.">
+<meta name="theme-color" content="#12296E">
+<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="alternate" hreflang="en" href="en/proyectos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PR">
+<meta property="og:site_name" content="Cerevelo">
+<meta property="og:title" content="Proyectos · Cerevelo">
+<meta property="og:description" content="Proyectos de Cerevelo: SEPHAS para agencias de vivienda pública bajo requisitos de HUD, Teikem para operación logística, y ComparablesPR, la base de comparables de renta de Puerto Rico para tasadores y planificadores.">
+<meta property="og:image" content="assets/img/logo-vertical.png">
+<link rel="stylesheet" href="assets/css/site.css?v=780ce1dc">
+</head>
+<body>
+<a class="saltar" href="#main">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap">
+    <!-- EL LOGOTIPO ENTERO, CON EL LEMA RECOLOREADO.
+         Antes se le quitaba el lema al SVG y se componía aparte en HTML: se leía
+         bien, pero «CEREVELO» quedaba descentrado respecto al símbolo —la
+         palabra vive en la mitad superior del lockup justamente porque debajo
+         va el lema—. La alineación es del diseñador y no hay que rehacerla.
+         Se conserva el lockup completo y lo único que se altera es el color del
+         lema, que en el original es un turquesa demasiado claro para papel
+         blanco. Vectorial: se escala sin perder filo. -->
+    <a class="marca" href="index.html" aria-label="Cerevelo — inicio">
+      <img src="assets/img/logo-cabecera.svg" alt="Cerevelo. Tecnología con propósito." width="336" height="65">
+    </a>
+    <button class="nav-alterna" type="button" aria-expanded="false" aria-controls="menu">
+      <span></span> Menú
+    </button>
+    <nav class="menu" id="menu" data-abierto="no" aria-label="Principal">
+      <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li class="desplegable" data-abierto="no">
+        <a href="servicios.html">Servicios</a>
+        <button type="button" aria-expanded="false" aria-label="Ver servicios"></button>
+        <ul class="submenu">
+        <li><a href="desarrollo-de-software.html">Desarrollo de software<small>Sistemas a la medida, del análisis a la operación</small></a></li>
+        <li><a href="inteligencia-artificial.html">Inteligencia artificial<small>Asistentes, lectura de documentos y automatización</small></a></li>
+        <li><a href="analisis-de-procesos.html">Análisis de procesos<small>Entender el trabajo antes de automatizarlo</small></a></li>
+        <li><a href="infraestructura.html">Infraestructura y nube<small>Servidores, redes, respaldo y continuidad</small></a></li>
+        <li><a href="ciberseguridad.html">Ciberseguridad<small>Protección, cumplimiento y respuesta</small></a></li>
+        <li><a href="mesa-de-ayuda.html">Mesa de ayuda<small>Soporte al usuario con tiempos acordados</small></a></li>
+        <li><a href="datos-e-informes.html">Datos e informes<small>Integración, migración y tableros</small></a></li>
+        </ul>
+      </li>
+      <li class="desplegable" data-abierto="no">
+        <a href="proyectos.html" aria-current="page">Proyectos</a>
+        <button type="button" aria-expanded="false" aria-label="Ver proyectos"></button>
+        <ul class="submenu">
+        <li><a href="proyecto-sephas.html">SEPHAS<small>Plataforma de vivienda pública HUD</small></a></li>
+        <li><a href="proyecto-teikem.html">Teikem<small>Plataforma de logística multi-empresa</small></a></li>
+        <li><a href="proyecto-comparables.html">ComparablesPR<small>Tasación y comparables de propiedades</small></a></li>
+        </ul>
+      </li>
+      <li><a href="sectores.html">Sectores</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+        <li class="idioma"><a href="en/proyectos.html" hreflang="en" title="View this page in English">English</a></li>
+        <li><a class="boton" href="contacto.html">Hablemos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="portada portada--interior portada--partida">
+  <span class="espiral" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="reparto">
+      <div>
+      <p class="migas"><a href="index.html">Inicio</a><span>/</span>Proyectos</p>
+        <span class="antetitulo">Proyectos</span>
+        <h1>Lo que hemos construido</h1>
+        <p class="entradilla">Tres plataformas propias que enseñan mejor que cualquier catálogo cómo trabajamos: sistemas grandes, con reglas complicadas de verdad y usuarios que no pueden permitirse que fallen.</p>
+      </div>
+      <div class="retrato retrato--ancho">
+        <img src="assets/img/vivienda-800.jpg" alt="" width="800" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap">
+    <div class="rejilla rejilla--3">
+      <a class="tarjeta tarjeta--enlace tarjeta--foto" href="proyecto-sephas.html">
+        <img src="assets/img/sephas-800.jpg" alt="Hilera de casas residenciales" width="800" height="533" loading="lazy">
+        <div class="cuerpo">
+          <h3>SEPHAS</h3>
+          <p>Plataforma completa de administración para agencias de vivienda pública
+          bajo programas federales de HUD: desde que la familia solicita hasta que
+          se le paga al arrendador, con la certificación federal y su transmisión en
+          el medio.</p>
+          <ul class="etiquetas">
+            <li><span class="etiqueta">Gobierno federal</span></li>
+            <li><span class="etiqueta">.NET 8</span></li>
+            <li><span class="etiqueta">React Native</span></li>
+            <li><span class="etiqueta">SQL Server</span></li>
+          </ul>
+          <span class="mas">Ver el proyecto</span>
+        </div>
+      </a>
+      <a class="tarjeta tarjeta--enlace tarjeta--foto" href="proyecto-comparables.html">
+        <img src="assets/img/comparables-800.jpg" alt="Casa de juguete junto a una lupa" width="800" height="533" loading="lazy">
+        <div class="cuerpo">
+          <h3>ComparablesPR</h3>
+          <p>Comparables de <strong>renta</strong> de Puerto Rico, un mercado que no
+          estaba digitalizado. Para tasadores, planificadores y corredores: geolocaliza,
+          busca por radio y devuelve el resultado en mapa y tabla, sin exponer
+          direcciones completas.</p>
+          <ul class="etiquetas">
+            <li><span class="etiqueta">Empresa privada</span></li>
+            <li><span class="etiqueta">Geolocalización</span></li>
+            <li><span class="etiqueta">Multi-cliente</span></li>
+            <li><span class="etiqueta">Auditoría</span></li>
+          </ul>
+          <span class="mas">Ver el proyecto</span>
+        </div>
+      </a>
+      <a class="tarjeta tarjeta--enlace tarjeta--foto" href="proyecto-teikem.html">
+        <img src="assets/img/carga-maritima-800.jpg" alt="Buque portacontenedores visto desde el aire" width="800" height="533" loading="lazy">
+        <div class="cuerpo">
+          <h3>Teikem</h3>
+          <p>Operación logística completa en una sola plataforma: órdenes, rutas, flota,
+          almacén, cross-docking, app del conductor que funciona sin señal, prueba de
+          entrega, cobro en la puerta y liquidación.</p>
+          <ul class="etiquetas">
+            <li><span class="etiqueta">Empresa privada</span></li>
+            <li><span class="etiqueta">Sin conexión</span></li>
+            <li><span class="etiqueta">13 módulos</span></li>
+            <li><span class="etiqueta">Web y móvil</span></li>
+          </ul>
+          <span class="mas">Ver el proyecto</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="franja" style="--foto:url('assets/img/redes-1600.jpg')">
+  <div class="wrap">
+    <div class="cabeza-seccion">
+      <span class="antetitulo">Además</span>
+      <h2>Otros trabajos</h2>
+      <p>No todo lo que hacemos es una plataforma con nombre propio. Buena parte del
+      trabajo es menos vistoso y igual de necesario.</p>
+    </div>
+    <div class="rejilla rejilla--3">
+      <div class="tarjeta">
+        <h3>Automatización e inteligencia artificial</h3>
+        <p>Lectura de documentos, clasificación de casos y borradores que un humano
+        revisa antes de que salgan. Dentro del sistema que ya usan, no en una
+        herramienta aparte.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Integraciones y migraciones</h3>
+        <p>Conectar sistemas que no se hablaban y mudar años de historial de un
+        sistema viejo a uno nuevo, cuadrando los totales de las dos puntas.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Soporte e infraestructura</h3>
+        <p>Administración de servidores y nube, respaldo, seguridad y mesa de ayuda
+        para organizaciones que no tienen —ni quieren tener— un departamento de
+        sistemas propio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <span class="espiral" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2>¿Hablamos de lo que necesita?</h2>
+    <p>Cuéntenos qué tiene entre manos. La primera conversación es para entender el problema, no para venderle nada.</p>
+    <div class="acciones">
+      <a class="boton" href="contacto.html">Escríbanos</a>
+      <a class="boton-linea" href="servicios.html">Ver servicios</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-rejilla">
+      <div class="pie-marca">
+        <!-- Versión con las letras en blanco: el logotipo original las trae en
+             azul marino y aquí el fondo es tinta oscura. -->
+        <img src="assets/img/logo-claro.svg" alt="Cerevelo. Tecnología con propósito." width="320" height="62">
+        <p>Consultoría en sistemas de información para el gobierno y la empresa
+      privada, desde Puerto Rico. Desarrollo de software a la medida y todo lo que
+      hace falta alrededor para que funcione.</p>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <ul>
+        <li><a href="desarrollo-de-software.html">Desarrollo de software</a></li>
+        <li><a href="inteligencia-artificial.html">Inteligencia artificial</a></li>
+        <li><a href="analisis-de-procesos.html">Análisis de procesos</a></li>
+        <li><a href="infraestructura.html">Infraestructura y nube</a></li>
+        <li><a href="ciberseguridad.html">Ciberseguridad</a></li>
+        <li><a href="mesa-de-ayuda.html">Mesa de ayuda</a></li>
+        <li><a href="datos-e-informes.html">Datos e informes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compañía</h4>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="sectores.html">Sectores</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:info@cerevelo.com">info@cerevelo.com</a></li>
+          <li>HS-21 Av. Gregorio Ledesma<br>Toa Baja, Puerto Rico</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Los nombres los rellena el bucle de escritura, cuando ya sabe qué fotos
+         usa el sitio de verdad. Ponerlos a mano sería una lista que se queda
+         vieja a la primera foto que se cambie. -->
+    <p class="creditos">Fotografías de Unsplash: Adrian Sulyok, Alesia Kazantceva, Alex Knight, Alienware, Arno Senoner, Aron Yigin, Carlos Muza, CHUTTERSNAP, Compagnons, Dmytro Demidko, Elevate, Erol Ahmed, Etienne Martin, Hansjörg Keller, Jakub Żerdzicki, Jason Dent, JJ Ying, Jordan Harrison, Kelly Sikkema, Luca Bravo, Marcin Jozwiak, Mario Verduzco, Marvin Meyer, Nastya Dulhiier, Olena Bohovyk, Pakata Goh, Sasun Bughdaryan, Shubham Dhage, Sincerely Media, Taylor Vick, ThisisEngineering, Trayan, Unseen Studio, Venti Views.</p>
+    <div class="pie-legal">
+      <span>© <span data-anio>2026</span> Cerevelo. Todos los derechos reservados.</span>
+      <span>Hecho en Puerto Rico.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/nav.js?v=cd8a989e" defer></script>
+</body>
+</html>

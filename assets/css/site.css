@@ -1,0 +1,635 @@
+/* ============================================================================
+   Cerevelo — sitio corporativo
+
+   CLARO, PERO NO EL MISMO CLARO QUE SEPHAS. El sitio de producto de SEPHAS es
+   blanco con azul marino institucional, tarjetas redondeadas y sombras. Aquí:
+
+     · el color de marca que manda es el TURQUESA del símbolo, no el marino;
+     · el papel no es blanco puro sino un gris verdoso muy claro;
+     · nada de esquinas redondeadas ni sombras: líneas de un pixel y rejillas
+       que comparten borde;
+     · la fotografía va delante —es una página informativa de empresa— y el
+       texto se apoya en ella, no al revés;
+     · la espiral del logotipo es el motivo de fondo de la casa.
+
+   Un solo archivo: el sitio es estático y se sirve sin build ni servidor.
+   ========================================================================== */
+
+:root {
+  /* Papel */
+  --fondo:      #FFFFFF;
+  --fondo-2:    #F2F7F7;   /* gris verdoso: el blanco puro en todo cansa */
+  --fondo-3:    #E6F0F0;
+  --oscuro:     #062229;   /* tinta profunda para las bandas invertidas */
+  --oscuro-2:   #0A2F38;
+
+  /* Marca — turquesa primero, azul de apoyo */
+  --turquesa:   #12B5B5;
+  --turquesa-2: #17C9C9;
+  --turquesa-3: #35E8DC;
+  --turquesa-p: #0C8C8C;   /* el que sí contrasta sobre papel */
+  --azul:       #1180BE;
+  --azul-p:     #0E5F8F;
+  --marino:     #12296E;   /* solo el del logotipo */
+
+  /* Texto */
+  --tinta:      #0A2027;
+  --texto:      #3A5960;
+  --texto-2:    #5E7F87;
+  --texto-3:    #86A3A9;
+
+  --linea:      rgba(10,32,39,.13);
+  --linea-2:    rgba(10,32,39,.07);
+  --linea-clara:rgba(255,255,255,.14);
+
+  /* DOS DEGRADADOS, Y NO ES CAPRICHO.
+     El brillante es el del logotipo y sobre papel blanco desaparece: el
+     turquesa claro contra blanco no llega ni a 2:1, así que un titular o un
+     botón pintados con él se leen mal —y en un monitor de oficina con brillo
+     bajo, directamente no se leen—. El brillante se reserva para trazos
+     decorativos y para fondos oscuros, donde luce; el oscuro es el que toca
+     texto y botones. */
+  --degradado:  linear-gradient(100deg, var(--azul-p) 0%, var(--turquesa-p) 58%, #0FA3A3 100%);
+  --degradado-vivo: linear-gradient(100deg, var(--azul) 0%, var(--turquesa) 55%, var(--turquesa-3) 100%);
+
+  --ancho: 1240px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+h1, h2, h3, h4 { color: var(--tinta); margin: 0 0 .5em; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.9rem); font-weight: 800; letter-spacing: -.04em; }
+h2 { font-size: clamp(1.85rem, 3.6vw, 2.9rem); }
+h3 { font-size: 1.24rem; letter-spacing: -.015em; }
+h4 { font-size: 1rem; }
+p { margin: 0 0 1.15em; }
+a { color: var(--azul-p); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { padding-left: 1.2em; }
+li { margin-bottom: .5em; }
+strong { color: var(--tinta); font-weight: 600; }
+::selection { background: var(--turquesa-3); color: var(--tinta); }
+:focus-visible { outline: 2px solid var(--turquesa-p); outline-offset: 3px; }
+
+.wrap { max-width: var(--ancho); margin: 0 auto; padding: 0 28px; }
+.saltar { position: absolute; left: -9999px; background: var(--tinta); color: #fff; padding: 12px 20px; z-index: 100; font-weight: 700; }
+.saltar:focus { left: 0; top: 0; }
+
+/* La palabra con el degradado de la marca. Una por página: si todo brilla, no
+   brilla nada. */
+.destaca { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ── Encabezado ───────────────────────────────────────────────────────────── */
+
+.cabecera {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--linea-2);
+}
+.cabecera .wrap { display: flex; align-items: center; gap: 20px; min-height: 88px; }
+.marca { display: flex; align-items: center; flex-shrink: 0; }
+.marca img { height: 65px; width: auto; }
+.marca:hover { text-decoration: none; }
+/* El lema, compuesto en texto: al lado del logotipo y separado por una línea
+   fina, al tamaño mínimo en que unas versalitas espaciadas siguen leyéndose. */
+.marca .lema {
+  margin-left: 15px; padding-left: 15px; border-left: 1px solid var(--linea);
+  max-width: 12.5em; font-size: .68rem; font-weight: 700; line-height: 1.4;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--turquesa-p);
+}
+
+.menu { margin-left: auto; display: flex; align-items: center; }
+.menu > ul { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.menu > ul > li { position: relative; margin: 0; }
+
+.menu a, .menu .desplegable > button {
+  display: inline-flex; align-items: center; gap: 7px; position: relative;
+  padding: 10px 14px; color: var(--texto);
+  font-size: .94rem; font-weight: 600; letter-spacing: .005em;
+  background: none; border: 0; font-family: inherit; cursor: pointer;
+}
+.menu a:hover, .menu .desplegable > button:hover { color: var(--tinta); text-decoration: none; }
+.menu a[aria-current="page"] { color: var(--tinta); }
+.menu a[aria-current="page"]::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--degradado-vivo);
+}
+/* El chevron es un botón aparte del rótulo —para que el rótulo siga siendo un
+   enlace de verdad—, pero visualmente tiene que ir PEGADO a la palabra: con el
+   relleno de los dos elementos quedaba a media pulgada, y parecía la flecha del
+   menú siguiente. */
+.desplegable > a { padding-right: 2px; }
+.desplegable > button { padding-left: 4px; padding-right: 12px; }
+.desplegable > button::after {
+  content: ''; width: 5px; height: 5px; margin-left: 0;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+/* EL HUECO ENTRE EL RÓTULO Y EL PANEL ERA LA TRAMPA.
+   El panel colgaba doce píxeles más abajo y, al mover el ratón hacia él, se
+   cruzaba una franja que no pertenece ni al rótulo ni al panel: se perdía el
+   `:hover` y el submenú se cerraba en la cara. Ahora el panel arranca PEGADO al
+   rótulo y el aire se hace con relleno propio, así que el puente forma parte de
+   la zona sensible. El fondo blanco lo pinta un `::before` para que ese relleno
+   de arriba siga siendo transparente. */
+.submenu {
+  position: absolute; top: 100%; left: -20px; z-index: 60;
+  min-width: 340px; margin: 0; list-style: none;
+  padding: 24px 12px 12px;
+  background: transparent; border: 0;
+  display: none;
+}
+.submenu::before {
+  content: ''; position: absolute; inset: 12px 0 0 0; z-index: -1;
+  background: #fff; border: 1px solid var(--linea);
+  box-shadow: 0 26px 50px -24px rgba(10,32,39,.35);
+}
+.desplegable[data-abierto="si"] .submenu { display: block; }
+@media (hover: hover) { .desplegable:hover .submenu, .desplegable:focus-within .submenu { display: block; } }
+.submenu li { margin: 0; }
+.submenu a { display: block; padding: 11px 13px; color: var(--tinta); font-weight: 600; font-size: .94rem; }
+.submenu a small { display: block; font-weight: 400; color: var(--texto-2); font-size: .82rem; line-height: 1.45; letter-spacing: 0; }
+.submenu a:hover { background: var(--fondo-2); }
+
+.nav-alterna {
+  margin-left: auto; display: none; align-items: center; gap: 10px;
+  background: none; border: 1px solid var(--linea); color: var(--tinta);
+  padding: 11px 15px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.nav-alterna span { display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; }
+.nav-alterna span::before, .nav-alterna span::after { content: ''; position: absolute; left: 0; width: 16px; height: 1.5px; background: currentColor; }
+.nav-alterna span::before { top: -5px; }
+.nav-alterna span::after { top: 5px; }
+
+/* Botones rectos: el relleno se reserva al degradado de la marca. */
+.boton, .boton-linea {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 28px; font-weight: 700; font-size: .95rem;
+  border: 1px solid transparent; cursor: pointer; font-family: inherit;
+}
+.boton { background: var(--degradado); color: #fff; }
+.boton:hover { text-decoration: none; filter: brightness(1.08); color: #fff; }
+.boton-linea { border-color: var(--linea); color: var(--tinta); }
+.boton-linea:hover { text-decoration: none; border-color: var(--turquesa); color: var(--turquesa-p); }
+.boton::after, .boton-linea::after { content: '→'; font-size: 1.05em; line-height: 1; }
+.menu .boton { padding: 11px 20px; margin-left: 10px; }
+
+/* ── Portada ──────────────────────────────────────────────────────────────── */
+
+.portada { position: relative; padding: clamp(52px, 7vw, 96px) 0 clamp(48px, 6vw, 84px); overflow: hidden; }
+.portada .wrap { position: relative; z-index: 2; }
+.portada h1 { max-width: 16ch; margin-bottom: .34em; }
+.portada .entradilla { font-size: clamp(1.05rem, 1.5vw, 1.28rem); color: var(--texto-2); max-width: 56ch; }
+.portada .acciones { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 38px; }
+
+/* Portada partida: texto y una fotografía grande. La foto va delante, no de
+   textura al 20 % detrás del titular. */
+.portada--partida .reparto { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(34px, 5vw, 74px); align-items: center; }
+.portada--partida h1 { max-width: 13ch; }
+.portada--partida .entradilla { max-width: 46ch; }
+.retrato { position: relative; }
+.retrato img { width: 100%; aspect-ratio: 5/6; object-fit: cover; }
+.retrato::after { content: ''; position: absolute; inset: 22px -22px -22px 22px; z-index: -1; border: 1px solid var(--turquesa); opacity: .55; }
+.retrato .encima { position: absolute; left: -46px; bottom: -46px; width: 46%; aspect-ratio: 4/3; object-fit: cover; border: 7px solid #fff; }
+/* En las interiores la foto es más apaisada: el titular ocupa menos alto. */
+.retrato--ancho img { aspect-ratio: 4/3; }
+
+/* ESPACIO ENTRE LA PORTADA Y LO QUE SIGUE.
+   La portada traía su propio relleno inferior y la primera sección el suyo:
+   sumados daban casi doscientos píxeles de blanco justo debajo del titular, que
+   es exactamente la sensación de «esta página está vacía». Se recorta el
+   encuentro de los dos, no cada uno por su lado —el aire dentro de las secciones
+   hace falta; el que sobra es el de la costura—. */
+.portada--interior { padding-bottom: clamp(28px, 3vw, 46px); }
+.portada + .seccion, .portada + .seccion--alt { padding-top: clamp(40px, 4.5vw, 66px); }
+.portada--partida + .seccion { padding-top: clamp(44px, 5vw, 76px); }
+
+/* La espiral del logotipo, enorme y girando muy despacio. Es el motivo de la
+   casa; se repite en el cierre y en el pie. */
+.espiral {
+  position: absolute; z-index: 0; pointer-events: none;
+  right: -16%; top: -26%; width: min(760px, 70vw); aspect-ratio: 1;
+  background: url('../img/icono.png') center/contain no-repeat;
+  opacity: .07; animation: girar 150s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.portada--foto::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background-image: var(--foto); background-size: cover; background-position: center;
+  opacity: .10; filter: grayscale(.3);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 92%);
+}
+
+.antetitulo {
+  display: inline-flex; align-items: center; gap: 11px; margin-bottom: 22px;
+  color: var(--turquesa-p); font-size: .76rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+}
+.antetitulo::before { content: ''; width: 24px; height: 2px; background: var(--degradado-vivo); }
+
+.migas { font-size: .85rem; color: var(--texto-3); margin-bottom: 24px; }
+.migas a { color: var(--texto-2); }
+.migas span { padding: 0 8px; opacity: .5; }
+
+/* Cifras en línea, separadas por reglas: no son tarjetas. */
+.cifras { display: flex; flex-wrap: wrap; margin-top: clamp(44px, 6vw, 78px); border-top: 1px solid var(--linea); }
+.cifra { flex: 1 1 190px; padding: 28px 28px 28px 0; border-right: 1px solid var(--linea); }
+.cifra:last-child { border-right: 0; }
+.cifra b {
+  display: block; font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 800; line-height: 1;
+  letter-spacing: -.04em; margin-bottom: 10px;
+  background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cifra span { font-size: .87rem; color: var(--texto-2); line-height: 1.5; display: block; max-width: 24ch; }
+
+/* ── Secciones ────────────────────────────────────────────────────────────── */
+
+.seccion { padding: clamp(58px, 8vw, 112px) 0; position: relative; }
+.seccion--alt { background: var(--fondo-2); }
+
+/* Banda invertida: se usa poco, y por eso funciona. */
+.seccion--oscura { background: var(--oscuro); color: #B7D3D6; }
+.seccion--oscura h2, .seccion--oscura h3, .seccion--oscura h4, .seccion--oscura strong { color: #fff; }
+.seccion--oscura .antetitulo { color: var(--turquesa-3); }
+.seccion--oscura .cabeza-seccion p { color: #9FC3C7; }
+.seccion--oscura a { color: var(--turquesa-3); }
+.seccion--oscura .tarjeta { background: var(--oscuro-2); }
+.seccion--oscura .tarjeta p { color: #9FC3C7; }
+.seccion--oscura .rejilla { background: var(--linea-clara); border-color: var(--linea-clara); }
+.seccion--oscura .lista-marca li { color: #B7D3D6; }
+.seccion--oscura .lista-marca li::before { background: var(--turquesa-3); }
+.seccion--oscura .etiqueta { background: rgba(255,255,255,.06); border-color: var(--linea-clara); color: #B7D3D6; }
+.seccion--oscura .paso { border-color: var(--linea-clara); }
+.seccion--oscura .paso p { color: #9FC3C7; }
+.seccion--oscura .icono { border-color: var(--linea-clara); background: rgba(53,232,220,.08); color: var(--turquesa-3); }
+.seccion--oscura .ficha div { background: var(--oscuro-2); }
+.seccion--oscura .ficha dd { color: #fff; }
+
+.cabeza-seccion { max-width: 62ch; margin-bottom: clamp(36px, 5vw, 62px); }
+.cabeza-seccion p { font-size: 1.06rem; color: var(--texto-2); margin-bottom: 0; }
+
+/* ── Lista numerada de servicios ──────────────────────────────────────────── */
+/* En vez de siete tarjetas iguales: filas grandes y numeradas, con la foto
+   asomando al pasar por encima. Se lee como un índice, no como un catálogo. */
+
+.lista-numerada { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.lista-numerada > li { margin: 0; border-bottom: 1px solid var(--linea); }
+.fila {
+  position: relative; display: grid; grid-template-columns: 82px 1fr 1.1fr auto;
+  align-items: center; gap: 26px; padding: 28px 4px; color: var(--texto); text-decoration: none;
+}
+.fila:hover { text-decoration: none; }
+.fila .num { font-size: .84rem; font-weight: 700; letter-spacing: .16em; color: var(--texto-3); }
+.fila .titulo { font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -.025em; color: var(--tinta); line-height: 1.14; }
+.fila .detalle { color: var(--texto-2); font-size: .96rem; }
+.fila .flecha { color: var(--texto-3); font-size: 1.3rem; transition: transform .25s, color .25s; }
+.fila::before {
+  content: ''; position: absolute; left: -28px; right: -28px; top: 0; bottom: 0;
+  background: linear-gradient(90deg, rgba(23,201,201,.10), transparent 55%); opacity: 0; transition: opacity .25s;
+}
+.fila:hover::before, .fila:focus-visible::before { opacity: 1; }
+.fila:hover .titulo { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fila:hover .flecha { transform: translateX(7px); color: var(--turquesa-p); }
+.fila:hover .num { color: var(--turquesa-p); }
+.fila .vista { display: none; }
+@media (hover: hover) and (min-width: 1100px) {
+  /* SE RESERVA UNA COLUMNA VACÍA PARA LA FOTO.
+     Antes la foto flotaba encima de la descripción y la tapaba justo cuando
+     uno la estaba leyendo. Ahora la fila deja ese hueco siempre: la foto cae
+     dentro y no pisa nada. Como el espacio ya estaba ahí, al pasar el ratón
+     no se mueve ningún texto de sitio; el hueco simplemente se llena. */
+  .fila { grid-template-columns: 82px 1fr 1.1fr 250px auto; }
+  /* La flecha va explícitamente a la quinta columna: si no, como la fila solo
+     tiene cuatro elementos, se metía ella en el hueco reservado y la foto se
+     le montaba encima. */
+  .fila .flecha { grid-column: 5; }
+  .fila .vista {
+    display: block; position: absolute; right: 46px; top: 50%; z-index: 3;
+    width: 250px; height: 156px; object-fit: cover;
+    transform: translateY(-50%) scale(.94) rotate(-2deg); opacity: 0;
+    transition: opacity .3s, transform .3s; pointer-events: none;
+    box-shadow: 0 20px 40px -18px rgba(10,32,39,.45);
+  }
+  .fila:hover .vista { opacity: 1; transform: translateY(-50%) scale(1) rotate(0); }
+}
+
+/* ── Pares alternados ─────────────────────────────────────────────────────── */
+
+.par { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 68px); align-items: center; }
+.par + .par { margin-top: clamp(52px, 7vw, 104px); }
+.par:nth-child(even) .par-foto { order: 2; }
+.par-foto { position: relative; }
+.par-foto img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.par-foto::after { content: ''; position: absolute; inset: 18px -18px -18px 18px; z-index: -1; border: 1px solid var(--turquesa); opacity: .5; }
+.par-texto h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: .45em; }
+
+/* ── Rejillas y tarjetas ──────────────────────────────────────────────────── */
+/* Comparten borde: es una cuadrícula, no seis cajas flotando con sombra. */
+
+.rejilla { display: grid; gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+.rejilla--2 { grid-template-columns: repeat(2, 1fr); }
+.rejilla--3 { grid-template-columns: repeat(3, 1fr); }
+.rejilla--4 { grid-template-columns: repeat(4, 1fr); }
+/* LA ÚLTIMA TARJETA SE ESTIRA CUANDO SE QUEDARÍA SOLA.
+   La rejilla dibuja sus líneas poniendo el color de línea DE FONDO y tapándolo
+   con el fondo de cada tarjeta. Con un número impar de tarjetas —siete
+   servicios en dos columnas— la celda sobrante no tenía nada que la tapara y
+   salía un cuadrado gris que parecía un error. Y lo era. */
+.rejilla--2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tarjeta { background: var(--fondo); padding: 32px 30px; border: 0; }
+.seccion--alt .tarjeta { background: var(--fondo); }
+.tarjeta h3 { margin-bottom: .5em; }
+.tarjeta p { color: var(--texto-2); font-size: .97rem; margin-bottom: 0; }
+.tarjeta p + p { margin-top: .8em; }
+.tarjeta--enlace { color: inherit; display: block; transition: background .25s; }
+.tarjeta--enlace:hover { text-decoration: none; background: var(--fondo-2); }
+.tarjeta .mas { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--turquesa-p); font-size: .92rem; }
+.tarjeta .mas::after { content: ' →'; }
+.tarjeta--foto { padding: 0; display: flex; flex-direction: column; }
+.tarjeta--foto > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.tarjeta--foto .cuerpo { padding: 28px 30px 32px; flex: 1; display: flex; flex-direction: column; }
+.tarjeta--foto .cuerpo .mas { margin-top: auto; padding-top: 16px; }
+
+.icono {
+  width: 40px; height: 40px; margin-bottom: 22px; color: var(--turquesa-p);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--linea); background: rgba(18,181,181,.06);
+}
+.icono svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.dos-columnas { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(34px, 5vw, 70px); align-items: start; }
+.dos-columnas--invertido { grid-template-columns: .9fr 1.1fr; }
+.dos-columnas--invertido > *:first-child { order: 2; }
+
+.lista-marca { list-style: none; padding: 0; margin: 0; }
+.lista-marca li { position: relative; padding-left: 26px; margin-bottom: 14px; color: var(--texto); }
+.lista-marca li::before { content: ''; position: absolute; left: 0; top: .68em; width: 13px; height: 2px; background: var(--turquesa); }
+
+.pasos { display: grid; counter-reset: paso; }
+.paso { position: relative; padding: 22px 0 22px 74px; border-top: 1px solid var(--linea); }
+.paso::before {
+  counter-increment: paso; content: counter(paso, decimal-leading-zero);
+  position: absolute; left: 0; top: 24px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .14em; color: var(--turquesa-p);
+}
+.paso h3 { font-size: 1.08rem; margin-bottom: .35em; }
+.paso p { margin-bottom: 0; color: var(--texto-2); font-size: .95rem; }
+
+.cita {
+  margin: 0; padding: 0 0 0 28px; border-left: 3px solid var(--turquesa);
+  font-size: clamp(1.18rem, 1.9vw, 1.5rem); line-height: 1.45; color: var(--tinta); font-weight: 400;
+}
+.cita cite { display: block; margin-top: 16px; font-size: .82rem; font-style: normal; color: var(--texto-3); letter-spacing: .12em; text-transform: uppercase; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.etiquetas li { margin: 0; }
+.etiqueta {
+  display: inline-block; padding: 6px 13px; background: var(--fondo-2);
+  border: 1px solid var(--linea); color: var(--texto); font-size: .82rem;
+}
+
+.ficha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linea); border: 1px solid var(--linea); margin: 0; }
+.ficha div { padding: 24px 28px; background: var(--fondo); }
+.ficha dt { font-size: .73rem; text-transform: uppercase; letter-spacing: .18em; color: var(--texto-3); font-weight: 700; margin-bottom: 8px; }
+.ficha dd { margin: 0; color: var(--tinta); font-weight: 600; }
+/* EL ÚLTIMO DATO SE ESTIRA HASTA LLENAR LA FILA.
+   La ficha son tres columnas y dibuja sus líneas con el color de línea DE
+   FONDO, tapado por el fondo de cada celda. Al añadir el enlace al sitio, la
+   cuarta celda dejó dos huecos sin tapar y se veía un bloque gris — el mismo
+   fallo que ya había en las rejillas. Con esto vale para cuatro datos o para
+   cinco, sin tener que acordarse. */
+.ficha > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.ficha > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+
+.figura { margin: 0; }
+.figura img { width: 100%; }
+.figura figcaption { margin-top: 14px; font-size: .85rem; color: var(--texto-3); }
+.dos-columnas .figura img { max-height: 470px; object-fit: cover; }
+
+/* ── Fotografía ───────────────────────────────────────────────────────────── */
+
+/* Tira de fotos a todo lo ancho: corta entre dos secciones densas y enseña la
+   casa, que es media página informativa. */
+.mosaico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.mosaico img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .5s, filter .3s; filter: saturate(.92); }
+.mosaico img:hover { transform: scale(1.03); filter: none; }
+.mosaico--3 { grid-template-columns: repeat(3, 1fr); }
+.mosaico--alto img { aspect-ratio: 3/4; }
+
+/* Banda de foto a sangre con el titular encima */
+.banda { position: relative; min-height: clamp(340px, 44vw, 540px); display: flex; align-items: flex-end; overflow: hidden; }
+.banda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banda::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,34,41,.92) 6%, rgba(6,34,41,.55) 48%, rgba(6,34,41,.12) 100%); }
+.banda .wrap { position: relative; z-index: 1; padding-bottom: clamp(32px, 5vw, 60px); padding-top: 110px; }
+.banda h2, .banda h3 { color: #fff; }
+.banda p { max-width: 54ch; color: #D6EAEC; margin-bottom: 0; }
+.banda .antetitulo { color: var(--turquesa-3); }
+
+/* Franja con foto de fondo y velo claro */
+.franja { position: relative; overflow: hidden; padding: clamp(58px, 8vw, 108px) 0; background: var(--fondo-2); }
+.franja::before { content: ''; position: absolute; inset: 0; background-image: var(--foto); background-size: cover; background-position: center; opacity: .13; }
+.franja::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, var(--fondo-2) 20%, rgba(242,247,247,.72) 65%, rgba(23,201,201,.12) 100%); }
+.franja .wrap { position: relative; z-index: 1; }
+
+/* Marquesina de capacidades */
+.marquesina { overflow: hidden; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 20px 0; background: var(--fondo); }
+.marquesina-pista { display: flex; width: max-content; animation: correr 46s linear infinite; }
+.marquesina span {
+  display: inline-flex; align-items: center; gap: 32px; padding-right: 32px;
+  color: var(--texto-3); font-size: .92rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+}
+.marquesina span::after { content: '◆'; color: var(--turquesa); font-size: .5rem; }
+@keyframes correr { to { transform: translateX(-50%); } }
+.marquesina:hover .marquesina-pista { animation-play-state: paused; }
+
+/* ── Cierre ───────────────────────────────────────────────────────────────── */
+
+.cierre { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 126px) 0; background: var(--oscuro); color: #B7D3D6; }
+.cierre h2 { max-width: 18ch; color: #fff; }
+.cierre p { max-width: 52ch; color: #9FC3C7; font-size: 1.06rem; }
+.cierre .acciones { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.cierre .boton-linea { border-color: var(--linea-clara); color: #fff; }
+.cierre .boton-linea:hover { border-color: var(--turquesa-3); color: var(--turquesa-3); }
+.cierre .espiral { right: -6%; top: -34%; width: min(560px, 56vw); opacity: .13; }
+
+/* ── Formulario ───────────────────────────────────────────────────────────── */
+
+.formulario { display: grid; gap: 22px; }
+.campo { display: grid; gap: 8px; }
+.campo label { font-weight: 700; color: var(--tinta); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.campo input, .campo select, .campo textarea {
+  font: inherit; font-size: .98rem; color: var(--tinta);
+  padding: 14px 16px; border: 1px solid var(--linea); background: #fff; width: 100%; border-radius: 0;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--turquesa); box-shadow: 0 0 0 3px rgba(23,201,201,.16); }
+.campo textarea { min-height: 165px; resize: vertical; }
+.campo .ayuda { font-size: .84rem; color: var(--texto-3); }
+.campo--doble { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.campo .ayuda a { color: var(--turquesa-p); }
+
+/* La trampa para robots. Fuera de la pantalla y no `display:none`: hay robots
+   que se saltan lo que está oculto del todo, pero casi ninguno se salta un
+   campo que técnicamente existe. */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* El aviso después de enviar. Barra de color a la izquierda y nada más: el
+   mensaje tiene que leerse como parte de la página, no como una alerta del
+   sistema operativo. */
+.aviso-envio {
+  padding: 18px 20px; background: var(--fondo-2); border-left: 3px solid var(--turquesa);
+  font-size: .95rem; line-height: 1.6; color: var(--texto);
+}
+.aviso-envio strong { color: var(--tinta); }
+.aviso-envio a { color: var(--turquesa-p); }
+.aviso-envio--bien { border-left-color: var(--turquesa-p); }
+.aviso-envio--ojo  { border-left-color: #C9861A; }
+.aviso-envio--mal  { border-left-color: #C0392B; }
+.aviso-envio .boton { margin-top: 14px; }
+.boton--claro { background: #fff; color: var(--tinta); border: 1px solid var(--linea); }
+.boton--claro:hover { border-color: var(--turquesa-p); color: var(--turquesa-p); }
+
+.datos-contacto { list-style: none; padding: 0; margin: 0; }
+.datos-contacto li { display: flex; gap: 18px; margin-bottom: 26px; align-items: flex-start; }
+.datos-contacto .icono { margin-bottom: 0; flex-shrink: 0; }
+.datos-contacto b { display: block; color: var(--tinta); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 5px; }
+.datos-contacto span span { color: var(--texto); }
+
+/* ── Pie ──────────────────────────────────────────────────────────────────── */
+
+.pie { position: relative; overflow: hidden; background: var(--oscuro-2); color: #8FB4B9; padding: 74px 0 28px; font-size: .94rem; }
+.pie a { color: #B7D3D6; }
+.pie a:hover { color: var(--turquesa-3); text-decoration: none; }
+.pie-rejilla { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; gap: 46px; position: relative; z-index: 1; }
+.pie h4 { color: #fff; font-size: .74rem; text-transform: uppercase; letter-spacing: .2em; margin-bottom: 20px; }
+.pie ul { list-style: none; padding: 0; margin: 0; }
+.pie li { margin-bottom: 11px; }
+.pie-marca img { height: 62px; width: auto; margin-bottom: 22px; }
+.pie-marca p { color: #8FB4B9; max-width: 40ch; }
+/* Los créditos de las fotos: se leen si alguien los busca y no compiten con
+   nada. Más pequeños y más apagados que el resto del pie, pero ahí. */
+.creditos {
+  margin: 48px 0 0; padding-top: 22px; border-top: 1px solid var(--linea-clara);
+  font-size: .78rem; line-height: 1.65; color: var(--texto-pie-2, #8FB3B8);
+  position: relative; z-index: 1;
+}
+.pie-legal { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--linea-clara); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: .85rem; position: relative; z-index: 1; }
+.pie .espiral { left: -12%; right: auto; top: auto; bottom: -70%; width: min(520px, 55vw); opacity: .10; }
+
+/* ── Adaptable ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .cabecera .wrap { gap: 12px; }
+  .marca img { height: 54px; }
+  /* El lema en texto se oculta cuando la barra aprieta: la marca no se encoge
+     por él, que para eso está también en la portada y en el pie. */
+  .marca .lema { display: none; }
+  .menu a, .menu .desplegable > button { padding: 8px 10px; font-size: .88rem; }
+  .menu .boton { padding: 10px 15px; }
+  .fila { grid-template-columns: 62px 1fr 1fr auto; gap: 18px; }
+}
+
+@media (max-width: 900px) {
+  .rejilla--4, .rejilla--3 { grid-template-columns: repeat(2, 1fr); }
+  /* Al pasar a dos columnas les pasa lo mismo: diez páginas tienen rejillas de
+     tres tarjetas y aquí la tercera se quedaba sola con un hueco al lado. */
+  .rejilla--3 > :last-child:nth-child(odd),
+  .rejilla--4 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dos-columnas, .dos-columnas--invertido { grid-template-columns: 1fr; }
+  .dos-columnas--invertido > *:first-child { order: 0; }
+  .par { grid-template-columns: 1fr; }
+  .par:nth-child(even) .par-foto { order: 0; }
+  .par-foto::after { display: none; }
+  .portada--partida .reparto { grid-template-columns: 1fr; }
+  .retrato::after, .retrato .encima { display: none; }
+  .retrato img { aspect-ratio: 16/10; }
+  .pie-rejilla { grid-template-columns: 1fr 1fr; gap: 34px; }
+  .ficha { grid-template-columns: 1fr; }
+  .fila { grid-template-columns: 54px 1fr auto; }
+  .fila .detalle { display: none; }
+  .mosaico, .mosaico--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .nav-alterna { display: inline-flex; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: #fff; border-bottom: 1px solid var(--linea); padding: 16px 28px 26px;
+    box-shadow: 0 20px 40px -24px rgba(10,32,39,.4);
+  }
+  .menu[data-abierto="si"] { display: block; }
+  .menu > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .menu > ul > li { border-bottom: 1px solid var(--linea-2); }
+  .menu a, .menu .desplegable > button { width: 100%; justify-content: space-between; padding: 13px 0; font-size: 1rem; }
+  .menu a[aria-current="page"]::after { display: none; }
+  .desplegable > button { position: absolute; right: 0; top: 4px; width: 44px; justify-content: center; }
+  .submenu { position: static; display: none; border: 0; border-left: 1px solid var(--linea); box-shadow: none; min-width: 0; padding: 4px 0 10px 16px; margin-bottom: 8px; }
+  .menu .boton { margin: 14px 0 0; justify-content: center; }
+}
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .rejilla--2, .rejilla--3, .rejilla--4 { grid-template-columns: 1fr; }
+  .campo--doble { grid-template-columns: 1fr; }
+  .pie-rejilla { grid-template-columns: 1fr; }
+  .cifra { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--linea); padding: 20px 0; }
+  .cifra:last-child { border-bottom: 0; }
+  .fila { grid-template-columns: 42px 1fr auto; padding: 20px 0; gap: 14px; }
+  .portada .acciones .boton, .portada .acciones .boton-linea { width: 100%; justify-content: center; }
+}
+
+@media print {
+  .cabecera, .pie, .cierre, .espiral, .marquesina { display: none; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .destaca { color: #000; -webkit-text-fill-color: #000; }
+}
+
+/* En móvil el menú se pliega y vuelve a haber sitio: el lema regresa. */
+@media (max-width: 860px) {
+  .marca .lema { display: block; }
+  .marca img { height: 48px; }
+}
+
+/* ── Idioma ───────────────────────────────────────────────────────────────── */
+
+/* El conmutador va discreto, entre los enlaces y el botón: no es navegación
+   del sitio, es una preferencia. Enlaza a LA MISMA página en el otro idioma y
+   no a la portada — mandar a la portada obliga a volver a buscar dónde estaba
+   uno. */
+.menu .idioma a {
+  border: 1px solid var(--linea); border-radius: 999px; padding: 5px 13px;
+  font-size: .82rem; color: var(--texto-3);
+}
+.menu .idioma a:hover { border-color: var(--turquesa-p); color: var(--turquesa-p); text-decoration: none; }
+
+/* Aviso de página sin traducir. Va arriba del todo, antes del titular, porque
+   enterarse a media lectura no sirve de nada. Discreto pero no escondido: quien
+   llega en inglés tiene que entender de un vistazo por qué el texto está en
+   español, sin que parezca un error de la página. */
+.aviso-idioma {
+  margin: 0; padding: 11px 22px; text-align: center;
+  background: var(--fondo-2); border-bottom: 1px solid var(--linea);
+  font-size: .88rem; color: var(--texto-2);
+}

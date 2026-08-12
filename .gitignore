@@ -1,0 +1,8 @@
+# Archivos temporales del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Paquetes para enviar: se generan, no se versionan
+*.zip
+medir.html
