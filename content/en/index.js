@@ -14,4 +14,5 @@ module.exports = [
   require('./sectores'),
   ...require('./servicios'),
   ...require('./proyectos'),
+  require('./privacidad'),
 ];

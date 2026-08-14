@@ -177,6 +177,12 @@ ${enlaces(SERVICIOS[lang])}
     <p class="creditos">${t.creditos} <!--CREDITOS-->.</p>
     <div class="pie-legal">
       <span>© <span data-anio>2026</span> ${SITIO.nombre}. ${t.derechos}</span>
+      <!-- La privacidad va en esta línea y no en la columna «Compañía»: esa
+           columna es de navegación y aquí es donde el visitante busca lo legal
+           por costumbre. El aviso del portal de SEPHAS NO se enlaza desde aquí
+           —vive en sephas.net y cubre a la agencia como responsable, no a
+           Cerevelo—; se llega a él desde la propia política. -->
+      <span><a href="privacidad.html">${t.piePrivacidad}</a></span>
       <span>${t.hecho}</span>
     </div>
   </div>

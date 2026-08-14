@@ -9,4 +9,5 @@ module.exports = [
   ...require('./servicios'),
   ...require('./proyectos'),
   ...require('./empresa'),
+  ...require('./legal'),
 ];
